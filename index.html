@@ -314,8 +314,8 @@ function compute(d){
   var tot={total:0,lengkap:0,proses:0,belum:0,sesuai:0,kritis:0};order.forEach(function(p){for(var k in tot)tot[k]+=P[p][k]});
   var tem=(d.temuan||[]).slice(1).filter(function(r){return r[1]});
   var temOpen=tem.filter(function(r){return r[6]!=='Selesai'&&(r[3]==='Kritis'||r[3]==='Tinggi')}).length;
-  var tren={};(d.riwayat||[]).slice(1).forEach(function(r){if(!r[0]||!r[1])return;var t=+r[2]||0,l=+r[3]||0;tren[r[0]]=tren[r[0]]||{};tren[r[0]][r[1]]=t?l/t:0});
-  var harian={};(d.riwayatHarian||[]).slice(1).forEach(function(r){if(!r[0]||!r[1])return;var t=+r[2]||0,l=+r[3]||0;harian[r[0]]=harian[r[0]]||{};harian[r[0]][r[1]]=t?l/t:0});
+  var tren={};(d.riwayat||[]).slice(1).forEach(function(r){if(!r[0]||!r[1])return;var t=+r[2]||0,l=(+r[3]||0)+0.5*(+r[4]||0);tren[r[0]]=tren[r[0]]||{};tren[r[0]][r[1]]=t?l/t:0});
+  var harian={};(d.riwayatHarian||[]).slice(1).forEach(function(r){if(!r[0]||!r[1])return;var t=+r[2]||0,l=(+r[3]||0)+0.5*(+r[4]||0);harian[r[0]]=harian[r[0]]||{};harian[r[0]][r[1]]=t?l/t:0});
   return {order:order,P:P,status:status,pic:pic,tot:tot,tem:tem,temOpen:temOpen,tren:tren,harian:harian};
 }
 
