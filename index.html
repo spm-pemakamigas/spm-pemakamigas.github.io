@@ -241,7 +241,7 @@ footer{margin-top:30px;text-align:center;font-size:12px;color:var(--muted)}
 
   <section class="kpis" id="kpis"></section>
 
-  <div class="sec-title"><i class="dot"></i>Kesiapan per program studi <span class="sub">% butir lengkap menurut tim</span></div>
+  <div class="sec-title"><i class="dot"></i>Kesiapan per program studi <span class="sub">% kesiapan menurut tim · lengkap 100%, proses revisi 50%</span></div>
   <section class="prodis" id="prodis"></section>
 
   <div class="two" style="margin-top:16px">
@@ -270,13 +270,13 @@ footer{margin-top:30px;text-align:center;font-size:12px;color:var(--muted)}
   </div>
 
   <div class="card panel reveal trend" style="margin-top:16px">
-    <div class="sec-title" style="margin:0 0 6px"><i class="dot"></i>Tren progres mingguan <span class="sub">% butir lengkap, diperbarui setiap Senin</span></div>
+    <div class="sec-title" style="margin:0 0 6px"><i class="dot"></i>Tren progres mingguan <span class="sub">% kesiapan (proses revisi dihitung ½), diperbarui setiap Senin</span></div>
     <div id="trend"></div>
     <div class="legend" id="trendlegend"></div>
   </div>
 
   <div class="card panel reveal trend" style="margin-top:16px">
-    <div class="sec-title" style="margin:0 0 6px"><i class="dot"></i>Tren progres harian <span class="sub">% butir lengkap, 30 hari terakhir, diperbarui otomatis setiap malam</span></div>
+    <div class="sec-title" style="margin:0 0 6px"><i class="dot"></i>Tren progres harian <span class="sub">% kesiapan (proses revisi dihitung ½), 30 hari terakhir, diperbarui otomatis setiap malam</span></div>
     <div id="trendh"></div>
     <div class="legend" id="trendhlegend"></div>
   </div>
@@ -349,7 +349,7 @@ function render(d){
   document.getElementById('summary').innerHTML='<b>'+siap+' dari '+o.length+'</b> prodi siap diajukan. <b>'+pct(T.lengkap/T.total)+'</b> butir sudah lengkap menurut tim, <b>'+pct(T.sesuai/T.total)+'</b> sudah sesuai standar SPM, dan masih ada <b>'+T.kritis+'</b> dokumen berprioritas kritis yang belum tersedia.';
 
   /* KPI */
-  var K=[['✨','Kesiapan tim',T.lengkap/T.total,'p','butir lengkap: '+T.lengkap+' dari '+T.total,'#1d4ed8','#0ea5e9'],
+  var K=[['✨','Kesiapan tim',(T.lengkap+.5*T.proses)/T.total,'p','lengkap '+T.lengkap+' + proses revisi '+T.proses+' (bobot ½) dari '+T.total,'#1d4ed8','#0ea5e9'],
          ['✔','Sesuai standar SPM',T.sesuai/T.total,'p',T.sesuai+' butir terverifikasi','#10b981','#14b8a6'],
          ['⚠','Kritis belum ada',T.kritis,'n','dokumen wajib unggah SIAGA','#f0643c','#dc2626'],
          ['🎓','Prodi siap diajukan',siap,'f','syarat: 100% sesuai SPM','#0b2545','#2563eb'],
@@ -360,9 +360,9 @@ function render(d){
 
   /* prodi */
   var ph='',R=62,C=2*Math.PI*R;
-  o.forEach(function(p,i){var x=P[p],pc=x.lengkap/x.total,col=PALET[i%4],st=c.status[p]||'',cls=/SIAP/.test(st)?'ok':/REVIEW/.test(st)?'mid':'bad';
+  o.forEach(function(p,i){var x=P[p],pc=(x.lengkap+.5*x.proses)/x.total,col=PALET[i%4],st=c.status[p]||'',cls=/SIAP/.test(st)?'ok':/REVIEW/.test(st)?'mid':'bad';
     ph+='<div class="card prodi tilt reveal" style="--c:'+col[0]+';--c2:'+col[1]+';transition-delay:'+(i*.1)+'s"><span class="jen">'+esc(p.slice(0,2))+'</span><h3>'+esc(p.slice(3))+'</h3><div class="pic">PIC: '+esc(x.pic||'-')+'</div>'+
-      '<div class="ring"><svg viewBox="0 0 150 150"><defs><linearGradient id="g'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+col[0]+'"/><stop offset="1" stop-color="'+col[1]+'"/></linearGradient></defs><circle class="bgc" cx="75" cy="75" r="'+R+'"/><circle class="fgc" cx="75" cy="75" r="'+R+'" stroke="url(#g'+i+')" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" data-off="'+(C*(1-pc))+'"/></svg><div class="ctr"><b class="rp" data-v="'+pc+'">0%</b><span>lengkap</span></div></div>'+
+      '<div class="ring"><svg viewBox="0 0 150 150"><defs><linearGradient id="g'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+col[0]+'"/><stop offset="1" stop-color="'+col[1]+'"/></linearGradient></defs><circle class="bgc" cx="75" cy="75" r="'+R+'"/><circle class="fgc" cx="75" cy="75" r="'+R+'" stroke="url(#g'+i+')" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" data-off="'+(C*(1-pc))+'"/></svg><div class="ctr"><b class="rp" data-v="'+pc+'">0%</b><span>kesiapan</span></div></div>'+
       '<div class="mini"><div><b>'+x.lengkap+'</b>lengkap</div><div><b>'+x.proses+'</b>proses</div><div><b>'+x.belum+'</b>belum</div></div>'+
       '<span class="pill '+cls+(cls==='bad'?' blink':'')+'">'+esc(st||'-')+(x.kritis?' · '+x.kritis+' kritis':'')+'</span></div>'});
   document.getElementById('prodis').innerHTML=ph;
