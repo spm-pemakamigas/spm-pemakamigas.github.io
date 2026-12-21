@@ -241,7 +241,7 @@ footer{margin-top:30px;text-align:center;font-size:12px;color:var(--muted)}
 
   <section class="kpis" id="kpis"></section>
 
-  <div class="sec-title"><i class="dot"></i>Kesiapan per program studi <span class="sub">% kesiapan menurut tim · lengkap 100%, proses revisi 50%</span></div>
+  <div class="sec-title"><i class="dot"></i>Kesiapan per program studi <span class="sub">% kesiapan menurut tim · lengkap 100%, proses revisi 70%</span></div>
   <section class="prodis" id="prodis"></section>
 
   <div class="two" style="margin-top:16px">
@@ -261,7 +261,7 @@ footer{margin-top:30px;text-align:center;font-size:12px;color:var(--muted)}
     <div class="card panel reveal">
       <div class="sec-title" style="margin:0 0 10px"><i class="dot"></i>Kelengkapan per kategori dokumen <span class="sub">A&ndash;F dan 31 butir</span></div>
       <table class="heat" id="heat"></table>
-      <div class="legend"><span><i style="background:#fcd5c5"></i>&lt; 34%</span><span><i style="background:#fde68a"></i>34&ndash;79%</span><span><i style="background:#a7f3d0"></i>&ge; 80%</span><span style="opacity:.8">butir: lengkap 100% · proses revisi 50% · belum ada 0% · kategori = rata-rata butirnya</span></div>
+      <div class="legend"><span><i style="background:#fcd5c5"></i>&lt; 34%</span><span><i style="background:#fde68a"></i>34&ndash;79%</span><span><i style="background:#a7f3d0"></i>&ge; 80%</span><span style="opacity:.8">butir: lengkap 100% · proses revisi 70% · belum ada 0% · kategori = rata-rata butirnya</span></div>
     </div>
     <div class="card panel reveal">
       <div class="sec-title" style="margin:0 0 10px"><i class="dot"></i>Butir belum lengkap per PIC</div>
@@ -270,13 +270,13 @@ footer{margin-top:30px;text-align:center;font-size:12px;color:var(--muted)}
   </div>
 
   <div class="card panel reveal trend" style="margin-top:16px">
-    <div class="sec-title" style="margin:0 0 6px"><i class="dot"></i>Tren progres mingguan <span class="sub">% kesiapan (proses revisi dihitung ½), diperbarui setiap Senin</span></div>
+    <div class="sec-title" style="margin:0 0 6px"><i class="dot"></i>Tren progres mingguan <span class="sub">% kesiapan (proses revisi dihitung 70%), diperbarui setiap Senin</span></div>
     <div id="trend"></div>
     <div class="legend" id="trendlegend"></div>
   </div>
 
   <div class="card panel reveal trend" style="margin-top:16px">
-    <div class="sec-title" style="margin:0 0 6px"><i class="dot"></i>Tren progres harian <span class="sub">% kesiapan (proses revisi dihitung ½), 30 hari terakhir, diperbarui otomatis setiap malam</span></div>
+    <div class="sec-title" style="margin:0 0 6px"><i class="dot"></i>Tren progres harian <span class="sub">% kesiapan (proses revisi dihitung 70%), 30 hari terakhir, diperbarui otomatis setiap malam</span></div>
     <div id="trendh"></div>
     <div class="legend" id="trendhlegend"></div>
   </div>
@@ -314,8 +314,8 @@ function compute(d){
   var tot={total:0,lengkap:0,proses:0,belum:0,sesuai:0,kritis:0};order.forEach(function(p){for(var k in tot)tot[k]+=P[p][k]});
   var tem=(d.temuan||[]).slice(1).filter(function(r){return r[1]});
   var temOpen=tem.filter(function(r){return r[6]!=='Selesai'&&(r[3]==='Kritis'||r[3]==='Tinggi')}).length;
-  var tren={};(d.riwayat||[]).slice(1).forEach(function(r){if(!r[0]||!r[1])return;var t=+r[2]||0,l=(+r[3]||0)+0.5*(+r[4]||0);tren[r[0]]=tren[r[0]]||{};tren[r[0]][r[1]]=t?l/t:0});
-  var harian={};(d.riwayatHarian||[]).slice(1).forEach(function(r){if(!r[0]||!r[1])return;var t=+r[2]||0,l=(+r[3]||0)+0.5*(+r[4]||0);harian[r[0]]=harian[r[0]]||{};harian[r[0]][r[1]]=t?l/t:0});
+  var tren={};(d.riwayat||[]).slice(1).forEach(function(r){if(!r[0]||!r[1])return;var t=+r[2]||0,l=(+r[3]||0)+0.7*(+r[4]||0);tren[r[0]]=tren[r[0]]||{};tren[r[0]][r[1]]=t?l/t:0});
+  var harian={};(d.riwayatHarian||[]).slice(1).forEach(function(r){if(!r[0]||!r[1])return;var t=+r[2]||0,l=(+r[3]||0)+0.7*(+r[4]||0);harian[r[0]]=harian[r[0]]||{};harian[r[0]][r[1]]=t?l/t:0});
   return {order:order,P:P,status:status,pic:pic,tot:tot,tem:tem,temOpen:temOpen,tren:tren,harian:harian};
 }
 
@@ -349,7 +349,7 @@ function render(d){
   document.getElementById('summary').innerHTML='<b>'+siap+' dari '+o.length+'</b> prodi siap diajukan. <b>'+pct(T.lengkap/T.total)+'</b> butir sudah lengkap menurut tim, <b>'+pct(T.sesuai/T.total)+'</b> sudah sesuai standar SPM, dan masih ada <b>'+T.kritis+'</b> dokumen berprioritas kritis yang belum tersedia.';
 
   /* KPI */
-  var K=[['✨','Kesiapan tim',(T.lengkap+.5*T.proses)/T.total,'p','lengkap '+T.lengkap+' + proses revisi '+T.proses+' (bobot ½) dari '+T.total,'#1d4ed8','#0ea5e9'],
+  var K=[['✨','Kesiapan tim',(T.lengkap+.7*T.proses)/T.total,'p','lengkap '+T.lengkap+' + proses revisi '+T.proses+' (bobot 70%) dari '+T.total,'#1d4ed8','#0ea5e9'],
          ['✔','Sesuai standar SPM',T.sesuai/T.total,'p',T.sesuai+' butir terverifikasi','#10b981','#14b8a6'],
          ['⚠','Kritis belum ada',T.kritis,'n','dokumen wajib unggah SIAGA','#f0643c','#dc2626'],
          ['🎓','Prodi siap diajukan',siap,'f','syarat: 100% sesuai SPM','#0b2545','#2563eb'],
@@ -360,7 +360,7 @@ function render(d){
 
   /* prodi */
   var ph='',R=62,C=2*Math.PI*R;
-  o.forEach(function(p,i){var x=P[p],pc=(x.lengkap+.5*x.proses)/x.total,col=PALET[i%4],st=c.status[p]||'',cls=/SIAP/.test(st)?'ok':/REVIEW/.test(st)?'mid':'bad';
+  o.forEach(function(p,i){var x=P[p],pc=(x.lengkap+.7*x.proses)/x.total,col=PALET[i%4],st=c.status[p]||'',cls=/SIAP/.test(st)?'ok':/REVIEW/.test(st)?'mid':'bad';
     ph+='<div class="card prodi tilt reveal" style="--c:'+col[0]+';--c2:'+col[1]+';transition-delay:'+(i*.1)+'s"><span class="jen">'+esc(p.slice(0,2))+'</span><h3>'+esc(p.slice(3))+'</h3><div class="pic">PIC: '+esc(x.pic||'-')+'</div>'+
       '<div class="ring"><svg viewBox="0 0 150 150"><defs><linearGradient id="g'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+col[0]+'"/><stop offset="1" stop-color="'+col[1]+'"/></linearGradient></defs><circle class="bgc" cx="75" cy="75" r="'+R+'"/><circle class="fgc" cx="75" cy="75" r="'+R+'" stroke="url(#g'+i+')" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" data-off="'+(C*(1-pc))+'"/></svg><div class="ctr"><b class="rp" data-v="'+pc+'">0%</b><span>kesiapan</span></div></div>'+
       '<div class="mini"><div><b>'+x.lengkap+'</b>lengkap</div><div><b>'+x.proses+'</b>proses</div><div><b>'+x.belum+'</b>belum</div></div>'+
@@ -387,7 +387,7 @@ function render(d){
   var kats=[];o.forEach(function(p){for(var k in P[p].kat)if(kats.indexOf(k)<0)kats.push(k)});kats.sort();
   var hh='<tr><th>Kategori</th>'+o.map(function(p){return '<th>'+esc(shortName(p))+'</th>'}).join('')+'</tr>';
   var BK={},BO=[];(d.butir||[]).slice(1).forEach(function(r){if(!r[1])return;var k=r[4]||r[3],key=k+'|'+r[2];if(!BK[key]){BK[key]={k:k,no:+r[2],nm:r[5]||'',s:{}};BO.push(key)}BK[key].s[r[1]]=r[6]});
-  var SC={'Lengkap':1,'Proses Revisi':.5},hc=function(v){return v>=.8?'#a7f3d0':v>=.34?'#fde68a':'#fcd5c5'};
+  var SC={'Lengkap':1,'Proses Revisi':.7},hc=function(v){return v>=.8?'#a7f3d0':v>=.34?'#fde68a':'#fcd5c5'};
   kats.forEach(function(k,ri){hh+='<tr class="cat"><td>'+esc(k.replace(/\s*\(.*\)$/,''))+'</td>';o.forEach(function(p,ci){var bs=BO.filter(function(x){return BK[x].k===k}),v=bs.length?bs.reduce(function(a,x){return a+(SC[BK[x].s[p]]||0)},0)/bs.length:0;hh+='<td class="c" style="background:'+hc(v)+';transition-delay:'+((ri*o.length+ci)*.04)+'s">'+pct(v)+'</td>'});hh+='</tr>';
     BO.filter(function(x){return BK[x].k===k}).sort(function(a,b){return BK[a].no-BK[b].no}).forEach(function(x,bi){var b=BK[x];hh+='<tr class="sub"><td title="'+esc(b.no+'. '+b.nm)+'"><span class="bn">'+b.no+'</span>'+esc(b.nm)+'</td>';o.forEach(function(p,ci){var st=b.s[p]||'Belum Ada',v=SC[st]||0;hh+='<td class="c" style="background:'+hc(v)+';transition-delay:'+(ri*.12+bi*.02+ci*.01).toFixed(2)+'s" title="'+esc(shortName(p)+' · '+st)+'">'+pct(v)+'</td>'});hh+='</tr>'})});
   document.getElementById('heat').innerHTML=hh;
